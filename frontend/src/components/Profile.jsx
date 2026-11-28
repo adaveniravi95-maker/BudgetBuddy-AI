@@ -60,6 +60,7 @@ function Profile() {
                 email: user.email,
                 phone: user.phone,
                 college: user.college,
+                monthly_income: user.monthly_income,
             });
             setUser(data);
             setProfileMessage("Profile updated successfully.");
@@ -203,6 +204,18 @@ function Profile() {
                         <div className="form-group">
                             <label htmlFor="profile-college">College</label>
                             <input id="profile-college" name="college" value={user?.college || ""} onChange={handleProfileChange} maxLength={150} />
+                        </div>
+                        <div className="profile-form-field">
+                            <label htmlFor="profile-monthly-income">Monthly income</label>
+                            <input
+                                id="profile-monthly-income"
+                                name="monthly_income"
+                                type="number"
+                                min="0"
+                                step="0.01"
+                                value={user?.monthly_income ?? ""}
+                                onChange={handleProfileChange}
+                            />
                         </div>
                         <div className="profile-settings-actions">
                             <span className="profile-role-label">

@@ -216,6 +216,7 @@ class ProtectedEndpointAndDataIsolationTests(APITestCase):
             'last_name': 'Example',
             'phone': '1234567890',
             'college': 'Example College',
+            'monthly_income': '25000.50',
             'username': 'different_user',
             'role': 'admin',
         }, format='json')
@@ -225,12 +226,14 @@ class ProtectedEndpointAndDataIsolationTests(APITestCase):
         self.assertEqual(response.data['first_name'], 'Alice')
         self.assertEqual(response.data['phone'], '1234567890')
         self.assertEqual(response.data['college'], 'Example College')
+        self.assertEqual(response.data['monthly_income'], '25000.50')
         self.assertEqual(response.data['username'], 'user_a')
         self.assertEqual(response.data['role'], 'student')
 
         self.user_a.refresh_from_db()
         self.assertEqual(self.user_a.username, 'user_a')
         self.assertEqual(self.user_a.profile.role, 'student')
+        self.assertEqual(self.user_a.profile.monthly_income, Decimal('25000.50'))
 
     def test_profile_rejects_an_email_used_by_another_user(self):
         self.authenticate(self.user_a)

@@ -11,6 +11,7 @@ from django.core.validators import MinValueValidator
 class Profile(models.Model):
     ROLE_CHOICES = [
         ('student', 'Student'),
+        ('premium', 'Premium User'),
         ('admin', 'Admin'),
     ]
 
@@ -28,6 +29,13 @@ class Profile(models.Model):
     college = models.CharField(
         max_length=150,
         blank=True
+    )
+
+    monthly_income = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        default=Decimal('0.00'),
+        validators=[MinValueValidator(Decimal('0.00'))]
     )
 
     role = models.CharField(

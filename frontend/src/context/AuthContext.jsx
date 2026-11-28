@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useCallback, useContext, useState, useEffect } from 'react';
 import { authAPI } from '../api/api';
 
 const AuthContext = createContext(null);
@@ -11,6 +11,15 @@ export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(() => localStorage.getItem('access_token'));
   const [isLoading, setIsLoading] = useState(true);
   const [authError, setAuthError] = useState(null);
+
+  const logout = useCallback(() => {
+    localStorage.removeItem('access_token');
+    localStorage.removeItem('refresh_token');
+    localStorage.removeItem('user_info');
+    setUser(null);
+    setToken(null);
+    setAuthError(null);
+  }, []);
 
   // Validate token and fetch fresh user profile on mount
   useEffect(() => {
@@ -39,7 +48,7 @@ export const AuthProvider = ({ children }) => {
     const handleLogoutEvent = () => logout();
     window.addEventListener('auth:logout', handleLogoutEvent);
     return () => window.removeEventListener('auth:logout', handleLogoutEvent);
-  }, []);
+  }, [logout]);
 
   const login = async (username, password) => {
     setIsLoading(true);
@@ -98,15 +107,6 @@ export const AuthProvider = ({ children }) => {
       setAuthError(errorMsg);
       return { success: false, error: errorMsg, errors: err.response?.data };
     }
-  };
-
-  const logout = () => {
-    localStorage.removeItem('access_token');
-    localStorage.removeItem('refresh_token');
-    localStorage.removeItem('user_info');
-    setUser(null);
-    setToken(null);
-    setAuthError(null);
   };
 
   const value = {

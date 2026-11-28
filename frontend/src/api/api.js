@@ -41,7 +41,7 @@ api.interceptors.response.use(
           localStorage.setItem('access_token', newAccessToken);
           originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
           return api(originalRequest);
-        } catch (refreshErr) {
+        } catch {
           // Refresh failed - clear tokens and force logout
           localStorage.removeItem('access_token');
           localStorage.removeItem('refresh_token');

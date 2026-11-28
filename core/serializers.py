@@ -71,10 +71,27 @@ class UserProfileSerializer(serializers.ModelSerializer):
         required=False,
         allow_blank=True,
     )
+    monthly_income = serializers.DecimalField(
+        source='profile.monthly_income',
+        max_digits=10,
+        decimal_places=2,
+        min_value=Decimal('0.00'),
+        required=False,
+    )
 
     class Meta:
         model = User
-        fields = ('id', 'username', 'email', 'first_name', 'last_name', 'role', 'phone', 'college')
+        fields = (
+            'id',
+            'username',
+            'email',
+            'first_name',
+            'last_name',
+            'role',
+            'phone',
+            'college',
+            'monthly_income',
+        )
         read_only_fields = ('id', 'username', 'role')
 
     def validate_email(self, value):
